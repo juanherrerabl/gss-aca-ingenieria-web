@@ -89,9 +89,10 @@ La pila temporal de validación se retiró mediante Compose con eliminación de 
 
 ## 7. GitHub y nube
 
-- Repositorio Git local inicializado en rama `main`.
-- GitHub CLI tiene una sesión autenticada para la cuenta vinculada; falta crear repo remoto y hacer push.
-- Se debe verificar el estado del contenido antes de subir; los secretos están excluidos por `.gitignore`.
+- Repositorio remoto privado creado: https://github.com/jhcarlos8888/gss-aca-ingenieria-web
+- Rama `main` publicada; commit inicial `39189a0`.
+- Se auditó el staging antes del push: `.env`, `.env.cloud` y `.env.production` no fueron incluidos; solo se subieron las plantillas de ejemplo.
+- Para que el profesor pueda acceder, cambiar la visibilidad a pública o concederle acceso según lo que permita la plataforma académica.
 - No hay configuración OCI CLI/API local, por lo que no se ha aprovisionado ningún recurso Cloud.
 - La composición OCI está preparada; falta verificar home region, shape, imagen y volúmenes con etiqueta Always Free-eligible en la consola, crear VM y probar URL pública.
 - No se ha activado facturación.
@@ -99,7 +100,7 @@ La pila temporal de validación se retiró mediante Compose con eliminación de 
 
 ## 8. Pendientes de entrega
 
-1. Crear repositorio GitHub privado, hacer primer commit y push; revisar acceso que necesitará el profesor.
+1. Confirmar acceso del profesor al repositorio privado: hacerlo público o conceder acceso.
 2. Confirmar cuenta/recursos OCI Always Free y desplegar la pila, o seleccionar una alternativa gratuita sin facturación.
 3. Configurar un dominio o mecanismo de acceso público y HTTPS cuando proceda.
 4. Ejecutar colección Postman contra el endpoint público y capturar evidencia.
@@ -107,4 +108,4 @@ La pila temporal de validación se retiró mediante Compose con eliminación de 
 6. Incorporar evidencias Cloud, video y repositorio en el informe final.
 7. Exportar un único PDF con la estructura exacta solicitada por el ACA.
 
-**Estado:** Frontend, Backend, base local y Docker están implementados y verificados. El ACA todavía no está finalizado porque Cloud público, repositorio remoto, video e informe PDF final faltan.
+**Estado:** Frontend, Backend, base local, Docker y repositorio GitHub privado están implementados y verificados. El ACA todavía no está finalizado porque Cloud público, acceso del profesor al repositorio, video e informe PDF final faltan.

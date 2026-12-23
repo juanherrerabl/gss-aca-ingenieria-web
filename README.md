@@ -114,3 +114,10 @@ No subir `.env`, `.env.cloud`, contraseñas, tokens ni claves privadas. Los arch
 ## Estado de entrega
 
 Frontend y Backend locales implementados. Pruebas funcionales y técnicas ejecutadas. Docker Compose validado localmente. Despliegue OCI público, video de sustentación y PDF final siguen pendientes y se marcarán como completados solo cuando exista evidencia real.
+
+
+## Repositorio GitHub
+
+Repositorio remoto privado: https://github.com/jhcarlos8888/gss-aca-ingenieria-web
+
+Rama principal: `main`. Para que el profesor pueda revisar el repositorio, el estudiante deberá cambiar su visibilidad a pública o conceder acceso al docente según lo que permita la plataforma académica. No compartir tokens ni claves para dar acceso.
