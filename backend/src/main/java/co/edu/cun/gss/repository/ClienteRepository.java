@@ -1,0 +1,9 @@
+package co.edu.cun.gss.repository;
+
+import co.edu.cun.gss.domain.Cliente;
+import org.springframework.data.jpa.repository.JpaRepository;
+
+public interface ClienteRepository extends JpaRepository<Cliente, Long> {
+    boolean existsByCorreoIgnoreCase(String correo);
+    boolean existsByCorreoIgnoreCaseAndIdNot(String correo, Long id);
+}
