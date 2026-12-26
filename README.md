@@ -98,3 +98,9 @@ Nginx publica la aplicación por el puerto 80. La API y PostgreSQL se mantienen 
 - Usa .env.example y deploy/oracle/.env.cloud.example como plantillas; reemplaza todos los valores de ejemplo antes de ejecutar.
 - No incluyas contraseñas, tokens, claves privadas ni datos personales reales en el código, pruebas o capturas.
 - Antes de utilizar el sistema en producción, configura HTTPS, autenticación y autorización, copias de seguridad y reglas de red restrictivas.
+
+## Repositorio en GitHub
+
+Código fuente y commits: https://github.com/juanherrerabl/gss-aca-ingenieria-web (repositorio privado).
+
+Para revisión académica, concede acceso de lectura al docente desde la configuración de colaboradores del repositorio.
