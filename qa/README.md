@@ -1,57 +1,32 @@
-# QA — GSS
+# Pruebas
 
-## Colección Postman
+Este directorio contiene pruebas HTTP reproducibles y una colección Postman para validar la API.
 
-Importar `GSS-ACA.postman_collection.json` en Postman. La colección contiene 17 solicitudes organizadas por clientes y solicitudes, cubre GET, POST, PUT y DELETE y contiene un script de aserción para cada petición.
+## Prueba con Python
 
-La colección fue ejecutada con Newman el 23/12/2026:
-- 17 peticiones.
-- 17 scripts ejecutados.
-- 26 aserciones.
-- 0 fallos y 0 errores.
-- Reporte completo: `newman-run-2026-12-23.json`.
-- Resumen: `resultado-newman-2026-12-23.md`.
+Con el backend disponible en http://127.0.0.1:8080, ejecuta:
 
-Ejecutar de nuevo:
+    python3 qa/smoke_api.py
 
-```bash
-npx --yes newman@latest run qa/GSS-ACA.postman_collection.json --reporters cli,json --reporter-json-export qa/newman-run-2026-12-23.json
-```
+La prueba utiliza datos temporales con correo único, recorre operaciones de clientes y solicitudes y elimina los registros que crea al finalizar.
 
-## Prueba HTTP reproducible con Python
+## Colección Postman / Newman
 
-Con el backend en ejecución:
+Importa GSS-ACA.postman_collection.json en Postman. La variable baseUrl está configurada por defecto para el backend local:
 
-```bash
-python3 qa/smoke_api.py
-```
+    http://localhost:8080
 
-La prueba usa solo bibliotecas estándar de Python, crea datos únicos por ejecución y los elimina al terminar. Genera `ultimo-resultado-api.md`. Última ejecución registrada: 17/17 aprobadas.
+Para ejecutarla con Newman:
 
-## Pruebas automatizadas Java
+    npx --yes newman@latest run qa/GSS-ACA.postman_collection.json \
+      --env-var "baseUrl=http://localhost:8080" --reporters cli
 
-Desde `backend/`:
+Para otro entorno, cambia baseUrl por la dirección que corresponda. Ejecuta la colección solo contra una instancia de pruebas que tengas autorización para modificar: crea registros y realiza su limpieza al finalizar.
 
-```bash
-source "$HOME/.sdkman/bin/sdkman-init.sh"
-./mvnw test
-```
+## Pruebas Java
 
-Pruebas propias implementadas:
-1. Crear cliente válido.
-2. Rechazar correo duplicado.
-3. Consultar cliente inexistente.
-4. Proteger eliminación de cliente con solicitudes asociadas.
-5. Rechazar creación de solicitud con cliente inexistente.
+Desde el directorio backend/, con las variables de conexión a PostgreSQL disponibles en el entorno:
 
-La suite también incluye la prueba de arranque del contexto Spring Boot. Resultado: 6 pruebas, 0 fallos, 0 errores y 0 omitidas. Los reportes Surefire quedan en `backend/target/surefire-reports/`.
+    ./mvnw test
 
-## Evidencia de interfaz
-
-- `../evidencias/gss-dashboard-escritorio.png`
-- `../evidencias/gss-dashboard-movil.png`
-- `../evidencias/gss-clientes-escritorio.png`
-- `../evidencias/gss-solicitudes-escritorio.png`
-- `../evidencias/gss-swagger-openapi.png`
-
-Las capturas se generaron desde Chromium headless después de probar el alta de un cliente y una solicitud desde los formularios React. El navegador no registró errores de JavaScript.
+La suite utiliza JUnit y Mockito para validar servicios y el contexto de la aplicación.

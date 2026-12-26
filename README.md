@@ -1,123 +1,100 @@
-# Gestor de Solicitudes y Servicios (GSS)
+# Gestor de Solicitudes y Servicios
 
-Proyecto ACA individual — Ingeniería Web, CUN.
+Aplicación web para administrar clientes y solicitudes de servicio. Permite consultar indicadores, registrar y actualizar clientes, asociar solicitudes, asignar prioridades y controlar estados de atención.
 
-**Estudiante:** Juan Carlos Herrera Blandon
-**Asignatura:** INGENIERIA WEB / 55571 / SEGUNDO BLOQUE / 26V05
-**Docente:** OSPINA ARIAS PEDRO DANIEL
-**Entrega:** 26 de diciembre de 2026.
+## Funcionalidades
 
-## Stack
+- Dashboard con resumen de clientes y solicitudes.
+- Administración de clientes: consulta, búsqueda, registro, edición y eliminación.
+- Administración de solicitudes: registro asociado a un cliente, filtros por estado y prioridad, edición y eliminación.
+- Validaciones de datos y reglas de integridad entre clientes y solicitudes.
+- API REST documentada con OpenAPI y Swagger UI.
+- Interfaz adaptable a escritorio y dispositivos móviles.
 
-- Frontend: React 19 + Vite + Bootstrap 5 + React Router 7.
-- Backend: Java 17 + Spring Boot 4.2.1 + Maven + Spring Data JPA + Validation + Springdoc OpenAPI.
-- Persistencia: PostgreSQL 18.6.
-- QA: JUnit + Mockito, Newman/Postman y prueba HTTP en Python.
-- Despliegue: Docker Compose (PostgreSQL + Spring Boot + Nginx/React) preparado para OCI.
+## Tecnologías
 
-## Estructura
+- **Frontend:** React, Vite, Bootstrap y React Router.
+- **Backend:** Java 17, Spring Boot, Spring Data JPA y Maven.
+- **Base de datos:** PostgreSQL.
+- **Despliegue:** Docker Compose y Nginx.
+- **Pruebas:** JUnit, Mockito, Postman/Newman y Python.
 
-- `frontend/`: aplicación web.
-- `backend/`: API REST.
-- `database/`: notas y modelo de persistencia.
-- `qa/`: colección Postman, scripts y matrices.
-- `documentacion/`: arquitectura, análisis, avance e informe.
-- `evidencias/`: capturas reales del laboratorio.
-- `deploy/oracle/`: composición y guía de despliegue OCI.
+## Estructura del proyecto
 
-## Requisitos locales verificados
+    frontend/           Aplicación React
+    backend/            API REST Spring Boot
+    database/           Esquema SQL y notas de persistencia
+    deploy/oracle/      Docker Compose y configuración de despliegue
+    qa/                 Colección Postman y pruebas HTTP
 
-- Ubuntu 26.04.1 LTS x86_64.
-- Node.js 24.21.0 y npm 11.19.0.
-- Java Temurin 17.0.20, Maven 3.9.16 y Gradle 8.14.5 mediante SDKMAN.
-- Git 2.53.0.
-- Docker 29.10.2 y Docker Compose 5.8.1.
-- PostgreSQL 18.6.
+## Requisitos
 
-En terminales interactivas, SDKMAN se inicializa desde `.bashrc`. En procesos no interactivos, usar `source "$HOME/.sdkman/bin/sdkman-init.sh"`.
+- Node.js 22 o superior y npm.
+- Java 17.
+- PostgreSQL compatible con la versión utilizada por el proyecto.
+- Python 3 para la prueba HTTP opcional.
+- Docker Engine y Docker Compose para el despliegue contenerizado.
 
-## Ejecutar localmente
+## Ejecución local
 
-Desde la raíz del proyecto, cargar las variables privadas:
+1. Crea el archivo de configuración local a partir de la plantilla:
 
-```bash
-set -a
-source ./.env
-set +a
-```
+       cp .env.example .env
 
-Backend:
-```bash
-cd backend
-./mvnw spring-boot:run
-```
+2. Configura en .env los parámetros de conexión a PostgreSQL. No compartas ni subas este archivo.
 
-Frontend (otra terminal):
-```bash
-cd frontend
-npm run dev
-```
+3. En una terminal, carga las variables e inicia el backend:
 
-- Frontend: `http://localhost:5173`
-- Backend: `http://localhost:8080`
-- Swagger UI: `http://localhost:8080/swagger-ui/index.html`
-- OpenAPI JSON: `http://localhost:8080/api-docs`
+       set -a
+       source ./.env
+       set +a
+       cd backend
+       ./mvnw spring-boot:run
 
-## Ejecutar QA
+4. En otra terminal, inicia el frontend:
 
-Backend:
-```bash
-source "$HOME/.sdkman/bin/sdkman-init.sh"
-cd backend
-./mvnw test
-```
+       cd frontend
+       npm install
+       npm run dev
 
-Prueba HTTP reproducible:
-```bash
-python3 qa/smoke_api.py
-```
+Direcciones locales por defecto:
 
-Colección Postman/Newman:
-```bash
-npx --yes newman@latest run qa/GSS-ACA.postman_collection.json --reporters cli,json --reporter-json-export qa/newman-run.json
-```
+- Frontend: http://localhost:5173
+- API: http://localhost:8080
+- Swagger UI: http://localhost:8080/swagger-ui/index.html
+- OpenAPI: http://localhost:8080/api-docs
 
-La colección actual contiene 17 peticiones y 26 aserciones automáticas.
+## Pruebas
 
-## Despliegue Docker (validado localmente)
+Pruebas unitarias y de integración del backend:
 
-La composición está en `deploy/oracle/docker-compose.yml`. Contiene:
-- PostgreSQL en red privada de Docker.
-- API Spring Boot solo accesible internamente.
-- Nginx con archivos React y proxy para `/api`, `/api-docs` y Swagger.
+    source "$HOME/.sdkman/bin/sdkman-init.sh"  # si Java se administra con SDKMAN
+    set -a
+    source ./.env
+    set +a
+    cd backend
+    ./mvnw test
 
-Se construyeron las imágenes y se probó el flujo navegador → Nginx → API → PostgreSQL. El puerto de la base no se publica al host.
+Prueba HTTP automatizada (requiere el backend en ejecución):
 
-Guía completa: `deploy/oracle/README.md`.
+    python3 qa/smoke_api.py
 
-No desplegar hasta confirmar en OCI que la región/shape/imagen/volumen son elegibles Always Free. No habilitar Pay As You Go.
+También puedes importar qa/GSS-ACA.postman_collection.json en Postman. Para ejecutarla con Newman:
 
-## Base de datos local
+    npx --yes newman@latest run qa/GSS-ACA.postman_collection.json \
+      --env-var "baseUrl=http://localhost:8080" --reporters cli
 
-En el Ubuntu de desarrollo, el proyecto usa una base y usuario exclusivos dentro del PostgreSQL que ya existía:
-- Host: 127.0.0.1
-- Puerto: 5432
-- Base: aca_gss
-- Usuario: aca_gss_app
+La colección crea datos temporales y ejecuta las operaciones de limpieza incluidas al final. Utilízala únicamente contra un entorno de pruebas que tengas autorización para modificar.
 
-La contraseña local está en el archivo raíz `.env`, con permisos 600. No versionar ni compartir el archivo. La base y el usuario son exclusivos de este ACA.
+## Despliegue
 
-## Seguridad
+La composición de Docker Compose está en deploy/oracle/docker-compose.yml. Consulta deploy/oracle/README.md para preparar el archivo de entorno, iniciar los servicios y revisar su estado.
 
-No subir `.env`, `.env.cloud`, contraseñas, tokens ni claves privadas. Los archivos `.env.example` y `.env.cloud.example` son plantillas sin secretos reales. Las evidencias deben ocultar secretos y datos personales.
+Nginx publica la aplicación por el puerto 80. La API y PostgreSQL se mantienen dentro de la red privada de Docker; no publiques directamente los puertos 8080 ni 5432.
 
-## Estado de entrega
+## Configuración y seguridad
 
-Frontend y Backend locales implementados. Pruebas funcionales y técnicas ejecutadas. Docker Compose validado localmente. Despliegue OCI público, video de sustentación y PDF final siguen pendientes y se marcarán como completados solo cuando exista evidencia real.
-
-
-## Repositorio GitHub
-
-Repositorio remoto privado: https://github.com/jhcarlos8888/gss-aca-ingenieria-web
-
-Rama principal: `main`. Para que el profesor pueda revisar el repositorio, el estudiante deberá cambiar su visibilidad a pública o conceder acceso al docente según lo que permita la plataforma académica. No compartir tokens ni claves para dar acceso.
+- Los archivos .env, .env.cloud y cualquier archivo con credenciales deben permanecer fuera de Git.
+- Usa .env.example y deploy/oracle/.env.cloud.example como plantillas; reemplaza todos los valores de ejemplo antes de ejecutar.
+- No incluyas contraseñas, tokens, claves privadas ni datos personales reales en el código, pruebas o capturas.
+- Antes de utilizar el sistema en producción, configura HTTPS, autenticación y autorización, copias de seguridad y reglas de red restrictivas.

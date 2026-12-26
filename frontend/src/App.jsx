@@ -19,7 +19,7 @@ function Sidebar() {
       <NavLink to="/clientes" className={itemClass}><Icon name="users" /><span>Clientes</span></NavLink>
       <NavLink to="/solicitudes" className={itemClass}><Icon name="ticket" /><span>Solicitudes</span></NavLink>
     </nav>
-    <div className="sidebar-bottom"><div className="sidebar-note"><span className="online-dot" /><div><strong>Entorno local</strong><small>API conectada a PostgreSQL</small></div></div><small className="sidebar-version">Proyecto académico · Ingeniería Web</small></div>
+    <div className="sidebar-bottom"><div className="sidebar-note"><span className="online-dot" /><div><strong>Servicio activo</strong><small>API conectada a PostgreSQL</small></div></div><small className="sidebar-version">Proyecto académico · Ingeniería Web</small></div>
   </aside>
 }
 

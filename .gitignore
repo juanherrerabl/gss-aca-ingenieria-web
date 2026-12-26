@@ -14,3 +14,14 @@ firestore-debug.log
 .idea/
 .vscode/
 .DS_Store
+
+# Documentación académica e informes locales
+/documentacion/
+/evidencias/
+
+# Resultados generados por las ejecuciones de QA
+/qa/matriz-casos-prueba.md
+/qa/newman-*.json
+/qa/resultado-newman-*.md
+/qa/ultimo-resultado-api.md
+/qa/GSS-ACA-cloud-2026-12-24.postman_collection.json
